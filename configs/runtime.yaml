@@ -1,0 +1,33 @@
+# Live IDS Runtime Configuration
+
+runtime:
+  model_dir: "artifacts/models/v1.0.0-unified"
+  eval_dataset_path: "data/eval/v1.0.0-unified_holdout.csv"
+  db_path: "artifacts/runtime/ids_monitoring.db"
+  backup_dir: "artifacts/backups"
+  alert_policy_path: "configs/alert_policy.yaml"
+
+ingestion:
+  queue_maxsize: 10000
+  default_replay_source: "data/raw/ciciot2023"
+  default_replay_dataset: "ciciot2023"
+  default_replay_rate_fps: 100.0
+  auto_start_replay: false
+
+storage:
+  batch_size: 200
+  flush_interval_seconds: 0.5
+  flow_retention_days: 7
+  max_flow_rows: 5000000
+  rollup_bucket_seconds: 60
+
+health_check:
+  default_sample_size: 300
+
+drift:
+  window_size: 1000
+  psi_warning_threshold: 0.15
+  psi_critical_threshold: 0.25
+  ks_pvalue_threshold: 0.01
+  prediction_jsd_threshold: 0.10
+  concept_f1_drop_threshold: 0.05

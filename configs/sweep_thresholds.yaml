@@ -1,0 +1,28 @@
+# Stage 2 Sensitivity & Ablation Sweep over R-MoE Routing Constants
+# Evaluates one-at-a-time variations around paper defaults (tau=0.65, lambda=0.30, U=0.10)
+
+mode: "oat"  # Use "oat" for one-factor-at-a-time sensitivity, or "grid" for full Cartesian sweep
+
+confidence_thresholds:
+  - 0.55
+  - 0.60
+  - 0.65
+  - 0.70
+  - 0.75
+  - 0.80
+  - 0.85
+
+penalty_factors:
+  - 0.10
+  - 0.20
+  - 0.30
+  - 0.50
+  - 0.70
+  - 1.00
+
+uncertainty_margins:
+  - 0.00
+  - 0.05
+  - 0.10
+  - 0.15
+  - 0.20

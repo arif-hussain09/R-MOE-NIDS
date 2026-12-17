@@ -1,0 +1,42 @@
+# Full CICIDS-2017 Benchmark Configuration (Paper Table 2 & Table 3 settings)
+
+experiment:
+  model_type: "rmoe"                         # Options: "rmoe", "hat", "naive_bayes"
+  dataset: "cicids2017"
+  data_path: "data/processed/cicids2017.csv"
+  drift_mode: "sudden"                       # Options: "none", "sudden"
+  drift_point: 200000
+  window_size: 5000
+  log_interval: 1000
+  holdout_interval: 5000
+  holdout_per_group: 300                     # 600 total holdout samples (paper Section 5.1)
+  progress_interval: 50000
+  recovery_window_steps: 10000
+  seed: 42
+  output_dir: "outputs/cicids2017"
+
+router:
+  confidence_threshold: 0.65                 # tau: Hard vs Soft routing threshold (optimal latency/accuracy knee)
+  penalty_factor: 0.30                       # lambda: Suppression multiplier for weaker expert
+  uncertainty_margin: 0.05                   # U: Tuned general margin across CICIDS-2017 & CIC-IoT-2023 (paper: 0.10)
+  grace_period: 50
+  delta: 1.0e-5
+  tau: 0.05
+  adwin_delta: 0.002
+  use_scaler: true
+
+stable_expert:
+  grace_period: 200
+  delta: 1.0e-6
+  tau: 0.08
+  leaf_prediction: "mc"
+  adwin_delta: 0.001
+  use_scaler: true
+
+agile_expert:
+  grace_period: 50
+  delta: 1.0e-4
+  tau: 0.10
+  leaf_prediction: "nba"
+  adwin_delta: 0.05
+  use_scaler: true

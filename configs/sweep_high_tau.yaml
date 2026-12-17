@@ -1,0 +1,15 @@
+# Targeted Stage 2 Interaction Sweep: High-tau regime where Soft Routing activates (>9% of stream)
+mode: "grid"
+
+confidence_thresholds:
+  - 0.85
+  - 0.92
+
+penalty_factors:
+  - 0.30
+  - 0.70
+  - 1.00
+
+uncertainty_margins:
+  - 0.10
+  - 0.35

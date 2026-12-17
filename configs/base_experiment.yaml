@@ -1,0 +1,43 @@
+# Default Stage 1 Base Configuration for R-MoE NIDS
+# Matches the hyperparameters reported in the R-MoE research paper.
+
+experiment:
+  model_type: "rmoe"          # Options: "rmoe", "hat", "naive_bayes"
+  dataset: "synthetic"        # Options: "synthetic", "cicids2017", "ciciot2023"
+  data_path: null             # Path to processed CSV (when dataset != "synthetic")
+  synthetic_samples: 5000     # Used only when dataset == "synthetic"
+  synthetic_features: 20      # Used only when dataset == "synthetic"
+  drift_mode: "sudden"        # Options: "none", "sudden"
+  drift_point: 2500           # Use 200000 for full CICIDS-2017 runs
+  window_size: 1000           # Use 5000 for full CICIDS-2017 runs
+  log_interval: 250           # Use 1000 for full CICIDS-2017 runs
+  holdout_per_group: 200      # Use 500 for full CICIDS-2017 runs
+  recovery_window_steps: 1000 # Use 10000 for full CICIDS-2017 runs
+  seed: 42
+  output_dir: "outputs/base_run"
+
+router:
+  confidence_threshold: 0.65  # tau: Hard vs Soft routing threshold
+  penalty_factor: 0.30        # lambda: Suppression multiplier for weaker-weighted expert
+  uncertainty_margin: 0.10    # U: Confusion-rescue margin (|w_g1 - w_g0| <= U -> no penalty)
+  grace_period: 50
+  delta: 1.0e-5
+  tau: 0.05
+  adwin_delta: 0.002
+  use_scaler: true
+
+stable_expert:
+  grace_period: 200
+  delta: 1.0e-6
+  tau: 0.08
+  leaf_prediction: "mc"
+  adwin_delta: 0.001
+  use_scaler: true
+
+agile_expert:
+  grace_period: 50
+  delta: 1.0e-4
+  tau: 0.10
+  leaf_prediction: "nba"
+  adwin_delta: 0.05
+  use_scaler: true

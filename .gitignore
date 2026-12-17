@@ -1,0 +1,50 @@
+# Environments, secrets & credentials
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*credentials*.json
+*secret*.json
+
+# Python caches & build metadata
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Frontend build, caches & node modules
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Local dev-agent reports (keep dev_agents/README.md and scripts tracked)
+dev_agents/reports/*.json
+dev_agents/reports/*.md
+
+# Dataset payloads (keep folder structure, README, and .gitkeep tracked)
+data/**/*.csv
+data/**/*.parquet
+
+# Runtime artifacts, serialized models, and SQLite databases
+artifacts/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Experiment artifacts (keep outputs/.gitkeep and outputs/README.md tracked)
+outputs/*
+!outputs/.gitkeep
+!outputs/README.md

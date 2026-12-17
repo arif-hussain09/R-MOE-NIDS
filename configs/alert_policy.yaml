@@ -1,0 +1,18 @@
+# Configurable Evidence-Based Alert Severity Policy
+# Grounded in canonical Table 2 classes (0..5), Group 0/1 domain split, and R-MoE confidence.
+# NOTE: Model outputs represent "Suspicious / Predicted <Category>", never confirmed attacks.
+
+benign_class_id: 0
+min_confidence_for_high: 0.65      # Matches router tau = 0.65
+critical_confidence_group1: 0.80   # DDoS (3) / Bot (5)
+critical_confidence_bruteforce: 0.85
+low_confidence_cutoff: 0.50
+
+# Canonical labels for alert wording
+class_labels:
+  0: "BENIGN"
+  1: "DoS"
+  2: "PortScan"
+  3: "DDoS"
+  4: "BruteForce"
+  5: "Bot"
